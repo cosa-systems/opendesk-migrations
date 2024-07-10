@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2024 Zentrum für Digitale Souveränität der Öffentlichen Verwaltung (ZenDiS) GmbH
+# SPDX-License-Identifier: Apache-2.0
+---
+annotations:
+  category: "Job"
+  licenses: "Apache-2.0"
+apiVersion: "v2"
+dependencies:
+  - name: "common"
+    version: "2.14.1"
+    repository: "oci://registry.opencode.de/bmi/opendesk/components/external/charts/bitnami-charts"
+description: "A Helm chart for deploying the openDesk Migrations image to Kubernetes"
+home: "https://zendis.de"
+keywords:
+  - "opendesk"
+  - "update"
+  - "upgrade"
+  - "migrations"
+name: "opendesk-migrations"
+sources:
+  - "https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations"
+type: "application"
+version: "0.0.0"
+...
