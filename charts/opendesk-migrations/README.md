@@ -13,13 +13,13 @@ To install the chart with the release name `my-release`, you have two options:
 ### Install via Repository
 ```console
 helm repo add opendesk-migrations https://gitlab.opencode.de/api/v4/projects/3061/packages/helm/stable
-helm install my-release --version 1.0.0 opendesk-migrations/opendesk-migrations
+helm install my-release --version 1.0.1 opendesk-migrations/opendesk-migrations
 ```
 
 ### Install via OCI Registry
 ```console
 helm repo add opendesk-migrations oci://registry.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations
-helm install my-release --version 1.0.0 opendesk-migrations/opendesk-migrations
+helm install my-release --version 1.0.1 opendesk-migrations/opendesk-migrations
 ```
 
 ## Requirements
@@ -54,15 +54,6 @@ helm install my-release --version 1.0.0 opendesk-migrations/opendesk-migrations
 | image.repository | string | `"bmi/opendesk/components/platform-development/images/opendesk-migrations"` | Container repository string. |
 | image.tag | string | `"1.0.0@sha256:6d9f222197f12f8359a98fa119f2fbe8a7de27a2120a9331192c97ebf433d2c2"` | Define image tag. |
 | imagePullSecrets | list | `[]` | Credentials to fetch images from private registry. Ref: https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/  imagePullSecrets:   - "docker-registry" |
-| ingress.annotations | object | `{"nginx.ingress.kubernetes.io/proxy-body-size":"4G","nginx.org/client-max-body-size":"4G"}` | Define custom ingress annotations. |
-| ingress.enabled | bool | `false` | Enable creation of Ingress. |
-| ingress.host | string | `""` | Define the Fully Qualified Domain Name (FQDN) where application should be reachable. |
-| ingress.ingressClassName | string | `"nginx"` | The Ingress controller class name. |
-| ingress.path | string | `"/"` | Define the Ingress path. |
-| ingress.pathType | string | `"Prefix"` | Each path in an Ingress is required to have a corresponding path type. Paths that do not include an explicit pathType will fail validation. There are three supported path types:  "ImplementationSpecific" => With this path type, matching is up to the IngressClass. Implementations can treat this                             as a separate pathType or treat it identically to Prefix or Exact path types. "Exact" => Matches the URL path exactly and with case sensitivity. "Prefix" => Matches based on a URL path prefix split by /.  Ref.: https://kubernetes.io/docs/concepts/services-networking/ingress/#path-types |
-| ingress.tls | object | `{"enabled":true,"secretName":""}` | Secure an Ingress by specifying a Secret that contains a TLS private key and certificate.  Ref.: https://kubernetes.io/docs/concepts/services-networking/ingress/#tls |
-| ingress.tls.enabled | bool | `true` | Enable TLS/SSL/HTTPS for Ingress. |
-| ingress.tls.secretName | string | `""` | The name of the kubernetes secret which contains a TLS private key and certificate. Hint: This secret is not created by this chart and must be provided. |
 | lifecycleHooks | object | `{}` | Lifecycle to automate configuration before or after startup. |
 | migrations.credentials.keycloakAdminPassword | string | `nil` | Keycloak Admin Password |
 | migrations.credentials.keycloakAdminUsername | string | `nil` | Keycloak Admin Username |
