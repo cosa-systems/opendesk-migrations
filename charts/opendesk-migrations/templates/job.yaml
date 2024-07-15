@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 apiVersion: "batch/v1"
 kind: "Job"
 metadata:
-  name: "{{ include "common.names.fullname" . }}-bootstrap-{{ .Release.Revision }}"
+  name: "{{ include "common.names.fullname" . }}-{{ .Release.Revision }}"
   labels:
     {{- include "common.labels.standard" . | nindent 4 }}
     {{- if .Values.additionalLabels }}
@@ -23,7 +23,6 @@ spec:
   template:
     metadata:
       annotations:
-        # checksum/configmap: {{ include (print .Template.BasePath "/configmap.yaml") . | sha256sum }}
         {{- if .Values.podAnnotations }}
         {{- include "common.tplvalues.render" (dict "value" .Values.podAnnotations "context" .) | nindent 8 }}
         {{- end }}
@@ -83,7 +82,7 @@ spec:
               value: "{{ .Values.migrations.currentOdRelease }}"
             - name: "MIGRATIONS_LOGLEVEL"
               value: "{{ .Values.migrations.loglevel }}"
-            - name: "MIGRATIONS_STATE"
+            - name: "MIGRATIONS_STAGE"
               value: "{{ .Values.migrations.stage }}"
             - name: "MIGRATIONS_RUN_ID"
               value: "{{ .Values.migrations.runId }}"
@@ -92,9 +91,9 @@ spec:
             - name: "MIGRATIONS_FAIL_ON_UNEXPECTED_STATE"
               value: "{{ .Values.migrations.failOnUnexpectedState }}"
             - name: "CREDENTIALS_KEYCLOAK_ADMIN_USERNAME"
-              value: "{{ .Values.migrations.credentialsKeycloakAdminUsername }}"
+              value: "{{ .Values.migrations.credentials.keycloakAdminUsername }}"
             - name: "CREDENTIALS_KEYCLOAK_ADMIN_PASSWORD"
-              value: "{{ .Values.migrations.credentialsKeycloakAdminPassword }}"
+              value: "{{ .Values.migrations.credentials.keycloakAdminPassword }}"
             - name: "URLS_KEYCLOAK_BASE"
               value: "{{ .Values.migrations.urls.keycloakBase }}"
           {{- with .Values.extraEnvVars }}

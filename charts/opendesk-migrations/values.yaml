@@ -135,50 +135,6 @@ image:
 #   - "docker-registry"
 imagePullSecrets: []
 
-# Define and create Kubernetes Ingress.
-#
-# Ref.: https://kubernetes.io/docs/concepts/services-networking/ingress/
-ingress:
-  # -- Enable creation of Ingress.
-  enabled: false
-
-  # -- Define the Fully Qualified Domain Name (FQDN) where application should be reachable.
-  host: ""
-
-  # -- Define the Ingress path.
-  path: "/"
-
-  # -- Each path in an Ingress is required to have a corresponding path type.
-  # Paths that do not include an explicit pathType will fail validation.
-  # There are three supported path types:
-  #
-  # "ImplementationSpecific" => With this path type, matching is up to the IngressClass. Implementations can treat this
-  #                             as a separate pathType or treat it identically to Prefix or Exact path types.
-  # "Exact" => Matches the URL path exactly and with case sensitivity.
-  # "Prefix" => Matches based on a URL path prefix split by /.
-  #
-  # Ref.: https://kubernetes.io/docs/concepts/services-networking/ingress/#path-types
-  pathType: "Prefix"
-
-  # -- The Ingress controller class name.
-  ingressClassName: "nginx"
-
-  # -- Define custom ingress annotations.
-  annotations:
-    nginx.ingress.kubernetes.io/proxy-body-size: "4G"
-    nginx.org/client-max-body-size: "4G"
-
-  # -- Secure an Ingress by specifying a Secret that contains a TLS private key and certificate.
-  #
-  # Ref.: https://kubernetes.io/docs/concepts/services-networking/ingress/#tls
-  tls:
-    # -- Enable TLS/SSL/HTTPS for Ingress.
-    enabled: true
-
-    # -- The name of the kubernetes secret which contains a TLS private key and certificate.
-    # Hint: This secret is not created by this chart and must be provided.
-    secretName: ""
-
 # -- Lifecycle to automate configuration before or after startup.
 lifecycleHooks: {}
 
@@ -188,21 +144,6 @@ nameOverride: ""
 # -- Node labels for pod assignment.
 # Ref: https://kubernetes.io/docs/user-guide/node-selection/
 nodeSelector: {}
-
-# #  Configure extra options for containers probes.
-# livenessProbe:
-#   # -- Enables kubernetes LivenessProbe.
-#   enabled: true
-#   # -- Number of failed executions until container is terminated.
-#   failureThreshold: 3
-#   # -- Delay after container start until LivenessProbe is executed.
-#   initialDelaySeconds: 30
-#   # -- Time between probe executions.
-#   periodSeconds: 10
-#   # -- Number of successful executions after failed ones until container is marked healthy.
-#   successThreshold: 1
-#   # -- Timeout for command return.
-#   timeoutSeconds: 2
 
 # -- Pod Annotations.
 # Ref: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/
@@ -224,24 +165,6 @@ podSecurityContext:
   # -- Change ownership and permission of the volume before being exposed inside a Pod.
   fsGroupChangePolicy: "Always"
 
-# #  Configure extra options for containers probes.
-# readinessProbe:
-#   # -- Enables kubernetes ReadinessProbe.
-#   enabled: true
-#   # -- Delay after container start until ReadinessProbe is executed.
-#   initialDelaySeconds: 1
-#   # -- Number of failed executions until container is terminated.
-#   failureThreshold: 10
-#   # -- Time between probe executions.
-#   periodSeconds: 10
-#   # -- Number of successful executions after failed ones until container is marked healthy.
-#   successThreshold: 1
-#   # -- Timeout for command return.
-#   timeoutSeconds: 5
-
-# # -- Set the amount of replicas of deployment.
-# replicaCount: 1
-
 # Role and RoleBinding used in patchJVB job.
 rbac:
   # -- Enable RBAC Role and RoleBinding creation.
@@ -260,48 +183,6 @@ resources:
     # -- The number of RAM which has to be available on the scheduled node.
     memory: "128Mi"
 
-# # Define and create Kubernetes Service.
-# #
-# # Ref.: https://kubernetes.io/docs/concepts/services-networking/service
-# service:
-#   # -- Additional custom annotations.
-#   annotations: {}
-
-#   # -- Enable kubernetes service creation.
-#   enabled: true
-
-#   # "ClusterIP" => Exposes the Service on a cluster-internal IP. Choosing this value makes the Service only reachable
-#   #                from within the cluster. This is the default that is used if you don't explicitly specify a type for
-#   #                a Service.
-#   # "NodePort" => Exposes the Service on each Node's IP at a static port (the NodePort). To make the node port
-#   #               available, Kubernetes sets up a cluster IP address, the same as if you had requested a Service of
-#   #               type: ClusterIP.
-#   # "LoadBalancer" => Exposes the Service externally using a cloud provider's load balancer.
-#   #
-#   # Ref.: https://kubernetes.io/docs/concepts/services-networking/service/#publishing-services-service-types
-
-#   # -- Choose the kind of Service, one of "ClusterIP", "NodePort" or "LoadBalancer".
-#   type: "ClusterIP"
-
-#   # Define the ports of Service.
-#   # You can set the port value to an arbitrary value, it will map the container port by name.
-#   #
-#   ports:
-#     http:
-#       # -- Accessible port for http.
-#       port: 80
-#       # -- Internal port for http.
-#       containerPort: 8080
-#       # -- service protocol for http.
-#       protocol: "TCP"
-#     status:
-#       # -- Accessible port for status.
-#       port: 8081
-#       # -- Internal port for status.
-#       containerPort: 8081
-#       # -- service protocol for status.
-#       protocol: "TCP"
-
 # Service account to use.
 # Ref.: https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/
 serviceAccount:
@@ -317,21 +198,6 @@ serviceAccount:
 
   # -- Additional custom labels for the ServiceAccount.
   labels: {}
-
-# #  Configure extra options for containers probes.
-# startupProbe:
-#   # -- Enables kubernetes StartupProbe.
-#   enabled: true
-#   # -- Delay after container start until StartupProbe is executed.
-#   initialDelaySeconds: 5
-#   # -- Number of failed executions until container is terminated.
-#   failureThreshold: 10
-#   # -- Time between probe executions.
-#   periodSeconds: 10
-#   # -- Number of successful executions after failed ones until container is marked healthy.
-#   successThreshold: 1
-#   # -- Timeout for command return.
-#   timeoutSeconds: 5
 
 # -- In seconds, time the given to the pod needs to terminate gracefully.
 # Ref: https://kubernetes.io/docs/concepts/workloads/pods/pod/#termination-of-pods
@@ -349,19 +215,4 @@ tolerations: []
 #     topologyKey: failure-domain.beta.kubernetes.io/zone
 #     whenUnsatisfiable: DoNotSchedule
 topologySpreadConstraints: []
-
-# # Set up update strategy.
-# #
-# # Ref: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#strategy
-# #
-# # Example:
-# # updateStrategy:
-# #  type: RollingUpdate
-# #  rollingUpdate:
-# #    maxSurge: 25%
-# #    maxUnavailable: 25%
-# updateStrategy:
-#   # -- Set to Recreate if you use persistent volume that cannot be mounted by more than one pods to make sure the pods
-#   # are destroyed first.
-#   type: "RollingUpdate"
 ...

@@ -1,9 +1,6 @@
 # SPDX-FileCopyrightText: 2024 Zentrum für Digitale Souveränität der Öffentlichen Verwaltung (ZenDiS) GmbH
 # SPDX-License-Identifier: Apache-2.0
 ---
-annotations:
-  category: "Job"
-  licenses: "Apache-2.0"
 apiVersion: "v2"
 dependencies:
   - name: "common"
