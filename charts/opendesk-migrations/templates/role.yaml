@@ -1,6 +1,10 @@
 {{/*
 SPDX-FileCopyrightText: 2024 Zentrum für Digitale Souveränität der Öffentlichen Verwaltung (ZenDiS) GmbH
 SPDX-License-Identifier: Apache-2.0
+
+An easy way to get resources and their corresponding verbs from https://stackoverflow.com/questions/57661494/list-of-kubernetes-rbac-rule-verbs
+> kubectl proxy --port=8080
+> curl -s http://localhost:8080/api/v1 | jq '.resources[] | [.name, (.verbs | join(" "))] | join(" = ")' -r
 */}}
 {{- if .Values.rbac.create }}
 ---
@@ -11,7 +15,9 @@ metadata:
   labels:
     {{- include "common.labels.standard" . | nindent 4 }}
 rules:
-  # Allow self management of configmap
+  #
+  # All Migrations: Allow self management of configmap
+  #
   - apiGroups: [""]
     resources: ["configmaps"]
     verbs: ["create"]
@@ -19,5 +25,27 @@ rules:
     resources: ["configmaps"]
     resourceNames: ["migrations-status"]
     verbs: ["*"]
+  #
+  # run_2.py
+  #
+  # PVC get (current size of) and (later) delete old ldap-data.
+  - apiGroups: [""]
+    resources: ["persistentvolumeclaims"]
+    resourceNames: ["shared-data-ums-ldap-server-0"]
+    verbs: ["get", "delete"]
+  # Rescaling of LDAP stateful sets before copying the PVC.
+  - apiGroups: ["apps"]
+    resources: ["statefulsets/scale"]
+    resourceNames: ["ums-ldap-notifier", "ums-ldap-server"]
+    verbs: ["get", "update", "patch"]
+  # PVC create [with copy].
+  - apiGroups: [""]
+    resources: ["persistentvolumeclaims"]
+    verbs: ["create"]
+  # Restart of Keycloak.
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    resourceNames: ["ums-keycloak"]
+    verbs: ["update", "patch"]
 ...
 {{- end }}

@@ -70,6 +70,9 @@ spec:
           command:
             - "/app/odmigs.py"
           volumeMounts:
+            - name: "environmentdetails-volume"
+              mountPath: "/app/etc/"
+              readOnly: true
             {{- if .Values.extraVolumeMounts }}
             {{- include "common.tplvalues.render" (dict "value" .Values.extraVolumeMounts "context" .) | nindent 12 }}
             {{- end }}
@@ -78,8 +81,6 @@ spec:
             {{ toYaml . | nindent 12 | trim }}
           {{- end }}
           env:
-            - name: "MIGRATIONS_CURRENT_OD_RELEASE"
-              value: "{{ .Values.migrations.currentOdRelease }}"
             - name: "MIGRATIONS_LOGLEVEL"
               value: "{{ .Values.migrations.loglevel }}"
             - name: "MIGRATIONS_STAGE"
@@ -90,16 +91,13 @@ spec:
               value: "{{ .Values.migrations.namespace }}"
             - name: "MIGRATIONS_FAIL_ON_UNEXPECTED_STATE"
               value: "{{ .Values.migrations.failOnUnexpectedState }}"
-            - name: "CREDENTIALS_KEYCLOAK_ADMIN_USERNAME"
-              value: "{{ .Values.migrations.credentials.keycloakAdminUsername }}"
-            - name: "CREDENTIALS_KEYCLOAK_ADMIN_PASSWORD"
-              value: "{{ .Values.migrations.credentials.keycloakAdminPassword }}"
-            - name: "URLS_KEYCLOAK_BASE"
-              value: "{{ .Values.migrations.urls.keycloakBase }}"
           {{- with .Values.extraEnvVars }}
             {{- . | toYaml | nindent 12 }}
           {{- end }}
       volumes:
+        - name: "environmentdetails-volume"
+          secret:
+            secretName: "{{ include "common.names.fullname" . }}-environmentdetails"
         {{- if .Values.extraVolumes }}
         {{- include "common.tplvalues.render" (dict "value" .Values.extraVolumes  "context" .) | nindent 8 }}
         {{- end }}

@@ -32,11 +32,11 @@ migrations:
   # -- The stage the migrations are executed, supported values: PRE, POST
   stage: "PRE"
 
-  # -- The openDesk Release the Migrations are deployed with.
-  currentOdRelease: "v0.0.0"
-
-  # -- The stage the migrations are executed, supported values: PRE, POST
+  # -- Namespace the migrations are executed in.
   namespace: "default"
+
+  # -- The complete environment configuration details
+  environmentDetails: ~
 
   # -- The loglevel the migration should run with.
   # Ref.: https://docs.python.org/3/library/logging.html#logging-levels
@@ -45,16 +45,6 @@ migrations:
   # -- If the upfront checks of the migration script fail do not just issue a warning but stop the
   # script processing with an exit code >0.
   failOnUnexpectedState: true
-
-  credentials:
-    # -- Keycloak Admin Username
-    keycloakAdminUsername:
-    # -- Keycloak Admin Password
-    keycloakAdminPassword:
-
-  urls:
-    # -- Keycloak Base URL. Please use internal URLs when possible.
-    keycloakBase: "https://id.domain.example"
 
 # Security Context.
 # Ref: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
