@@ -1,3 +1,10 @@
+# [1.1.0](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/compare/v1.0.1...v1.1.0) (2024-07-29)
+
+
+### Features
+
+* **run2:** Update for run_2 including handover of all deployment details. ([f3beff2](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/commit/f3beff25f9ab5a0666c17714bdad4a2ce84a56e6))
+
 ## [1.0.1](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/compare/v1.0.0...v1.0.1) (2024-07-15)
 
 

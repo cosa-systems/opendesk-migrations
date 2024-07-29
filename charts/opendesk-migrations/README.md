@@ -13,13 +13,13 @@ To install the chart with the release name `my-release`, you have two options:
 ### Install via Repository
 ```console
 helm repo add opendesk-migrations https://gitlab.opencode.de/api/v4/projects/3061/packages/helm/stable
-helm install my-release --version 1.0.1 opendesk-migrations/opendesk-migrations
+helm install my-release --version 1.1.0 opendesk-migrations/opendesk-migrations
 ```
 
 ### Install via OCI Registry
 ```console
 helm repo add opendesk-migrations oci://registry.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations
-helm install my-release --version 1.0.1 opendesk-migrations/opendesk-migrations
+helm install my-release --version 1.1.0 opendesk-migrations/opendesk-migrations
 ```
 
 ## Requirements
@@ -55,15 +55,12 @@ helm install my-release --version 1.0.1 opendesk-migrations/opendesk-migrations
 | image.tag | string | `"1.0.0@sha256:6d9f222197f12f8359a98fa119f2fbe8a7de27a2120a9331192c97ebf433d2c2"` | Define image tag. |
 | imagePullSecrets | list | `[]` | Credentials to fetch images from private registry. Ref: https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/  imagePullSecrets:   - "docker-registry" |
 | lifecycleHooks | object | `{}` | Lifecycle to automate configuration before or after startup. |
-| migrations.credentials.keycloakAdminPassword | string | `nil` | Keycloak Admin Password |
-| migrations.credentials.keycloakAdminUsername | string | `nil` | Keycloak Admin Username |
-| migrations.currentOdRelease | string | `"v0.0.0"` | The openDesk Release the Migrations are deployed with. |
+| migrations.environmentDetails | string | `nil` | The complete environment configuration details |
 | migrations.failOnUnexpectedState | bool | `true` | If the upfront checks of the migration script fail do not just issue a warning but stop the script processing with an exit code >0. |
 | migrations.loglevel | string | `"DEBUG"` | The loglevel the migration should run with. Ref.: https://docs.python.org/3/library/logging.html#logging-levels |
-| migrations.namespace | string | `"default"` | The stage the migrations are executed, supported values: PRE, POST |
+| migrations.namespace | string | `"default"` | Namespace the migrations are executed in. |
 | migrations.runId | int | `1` | The ID of the migration script that should be executed. |
 | migrations.stage | string | `"PRE"` | The stage the migrations are executed, supported values: PRE, POST |
-| migrations.urls.keycloakBase | string | `"https://id.domain.example"` | Keycloak Base URL. Please use internal URLs when possible. |
 | nameOverride | string | `""` | String to partially override release name. |
 | nodeSelector | object | `{}` | Node labels for pod assignment. Ref: https://kubernetes.io/docs/user-guide/node-selection/ |
 | podAnnotations | object | `{}` | Pod Annotations. Ref: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/ |

@@ -17,5 +17,5 @@ name: "opendesk-migrations"
 sources:
   - "https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations"
 type: "application"
-version: "1.0.1"
+version: "1.1.0"
 ...
