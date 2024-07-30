@@ -42,6 +42,11 @@ rules:
   - apiGroups: [""]
     resources: ["persistentvolumeclaims"]
     verbs: ["create"]
+  # PVC delete that is no longer in use.
+  - apiGroups: [""]
+    resources: ["persistentvolumeclaims"]
+    resourceNames: ["shared-run-ums-ldap-server-0"]
+    verbs: ["delete"]
   # Restart of Keycloak.
   - apiGroups: ["apps"]
     resources: ["deployments"]
