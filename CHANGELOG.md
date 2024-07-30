@@ -1,3 +1,10 @@
+## [1.1.1](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/compare/v1.1.0...v1.1.1) (2024-07-30)
+
+
+### Bug Fixes
+
+* **role:** Allow deletion of `shared-run-ums-ldap-server-0`. ([381360d](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/commit/381360df32eedb3042666587b0478c4dd035aae2))
+
 # [1.1.0](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/compare/v1.0.1...v1.1.0) (2024-07-29)
 
 
