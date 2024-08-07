@@ -1,3 +1,10 @@
+## [1.2.1](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/compare/v1.2.0...v1.2.1) (2024-08-07)
+
+
+### Bug Fixes
+
+* **role:** Update permissions. ([65c1128](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/commit/65c1128830e4a8a60800ab614722b1d1b9dc8f70))
+
 # [1.2.0](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/compare/v1.1.1...v1.2.0) (2024-08-07)
 
 
