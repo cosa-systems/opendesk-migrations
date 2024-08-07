@@ -1,3 +1,10 @@
+# [1.2.0](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/compare/v1.1.1...v1.2.0) (2024-08-07)
+
+
+### Features
+
+* Cleanup option, update role for run2. ([8b4c1a5](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/commit/8b4c1a5fcef2f9c58fe91c05ce23f46f324e37cd))
+
 ## [1.1.1](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/compare/v1.1.0...v1.1.1) (2024-07-30)
 
 
