@@ -28,6 +28,11 @@ rules:
   #
   # run_2.py
   #
+  # Delete service ums-keycloak
+  - apiGroups: [""]
+    resources: ["services"]
+    resourceNames: ["ums-keycloak"]
+    verbs: ["delete"]
   # Execute slacpcat in LDAP Pod
   - apiGroups: [""]
     resources: ["pods/exec"]
