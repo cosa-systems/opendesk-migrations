@@ -28,6 +28,11 @@ rules:
   #
   # run_2.py
   #
+  # Execute slacpcat in LDAP Pod
+  - apiGroups: [""]
+    resources: ["pods/exec"]
+    resourceNames: ["ums-ldap-server-0"]
+    verbs: ["get", "create"]
   # PVC get (current size of) and (later) delete old ldap-data.
   - apiGroups: [""]
     resources: ["persistentvolumeclaims"]

@@ -35,6 +35,9 @@ migrations:
   # -- Namespace the migrations are executed in.
   namespace: "default"
 
+  # -- When enabled potential post migration cleanup steps are executed.
+  cleanup: false
+
   # -- The complete environment configuration details
   environmentDetails: ~
 
