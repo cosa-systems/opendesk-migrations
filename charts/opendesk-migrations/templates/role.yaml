@@ -57,10 +57,15 @@ rules:
     resources: ["persistentvolumeclaims"]
     resourceNames: ["shared-run-ums-ldap-server-0"]
     verbs: ["delete"]
-  # Restart of Keycloak.
+  # Restart of Deployments.
   - apiGroups: ["apps"]
     resources: ["deployments"]
-    resourceNames: ["ums-keycloak"]
+    resourceNames: ["ums-keycloak", "opendesk-nextcloud-php", "ums-umc-server"]
+    verbs: ["update", "patch"]
+  # Restart of StatefulSets.
+  - apiGroups: ["apps"]
+    resources: ["statefulsets"]
+    resourceNames: ["ums-selfservice-listener", "opendesk-synapse"]
     verbs: ["update", "patch"]
 ...
 {{- end }}
