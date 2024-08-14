@@ -1,3 +1,10 @@
+## [1.2.2](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/compare/v1.2.1...v1.2.2) (2024-08-14)
+
+
+### Bug Fixes
+
+* **role:** Allow restarting of some StatefulSets and Deployments. ([2b76661](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/commit/2b76661a09e162f1a51003f65c07375756c8c08e))
+
 ## [1.2.1](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/compare/v1.2.0...v1.2.1) (2024-08-07)
 
 
