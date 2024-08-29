@@ -1,3 +1,10 @@
+## [1.2.3](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/compare/v1.2.2...v1.2.3) (2024-08-29)
+
+
+### Bug Fixes
+
+* **role:** Permissions for deleting deployment `ums-umc-server`. ([09137f8](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/commit/09137f86dfd6bdd4b91764f26d441ece6ff3ab70))
+
 ## [1.2.2](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/compare/v1.2.1...v1.2.2) (2024-08-14)
 
 
