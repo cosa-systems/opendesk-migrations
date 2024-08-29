@@ -33,6 +33,11 @@ rules:
     resources: ["services"]
     resourceNames: ["ums-keycloak"]
     verbs: ["delete"]
+  # Delete deployment ums-umc-server
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    resourceNames: ["ums-umc-server"]
+    verbs: ["delete"]
   # Execute slacpcat in LDAP Pod
   - apiGroups: [""]
     resources: ["pods/exec"]
