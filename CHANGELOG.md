@@ -1,3 +1,10 @@
+## [1.2.4](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/compare/v1.2.3...v1.2.4) (2024-09-18)
+
+
+### Bug Fixes
+
+* **run2:** Delete service `ums-udm-rest-api`. ([39ec707](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/commit/39ec707b119a1e93cd5df5d287832f22acc7620d))
+
 ## [1.2.3](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/compare/v1.2.2...v1.2.3) (2024-08-29)
 
 
