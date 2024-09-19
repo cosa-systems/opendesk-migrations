@@ -1,3 +1,10 @@
+# [1.3.0](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/compare/v1.2.4...v1.3.0) (2024-09-19)
+
+
+### Features
+
+* Add cspell.json. ([eda3fa8](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/commit/eda3fa803bf67747e82844ade806f716b81e056b))
+
 ## [1.2.4](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/compare/v1.2.3...v1.2.4) (2024-09-18)
 
 
