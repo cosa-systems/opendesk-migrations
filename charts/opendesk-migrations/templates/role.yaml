@@ -34,7 +34,7 @@ rules:
     resourceNames: ["ums-keycloak", "ums-udm-rest-api"]
     verbs: ["delete"]
   # Delete old "hooked" OX bootstrap job
-  - apiGroups: [""]
+  - apiGroups: ["batch"]
     resources: ["jobs"]
     resourceNames: ["opendesk-open-xchange-bootstrap"]
     verbs: ["delete"]
