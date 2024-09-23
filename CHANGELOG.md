@@ -1,3 +1,10 @@
+## [1.3.2](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/compare/v1.3.1...v1.3.2) (2024-09-23)
+
+
+### Bug Fixes
+
+* **run2:** Delete job `opendesk-open-xchange-bootstrap`. ([b26dc32](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/commit/b26dc325e0c4a07b5c1f0f1531f95157f111a9b3))
+
 ## [1.3.1](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/compare/v1.3.0...v1.3.1) (2024-09-23)
 
 
