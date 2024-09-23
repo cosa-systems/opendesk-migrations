@@ -33,6 +33,11 @@ rules:
     resources: ["services"]
     resourceNames: ["ums-keycloak", "ums-udm-rest-api"]
     verbs: ["delete"]
+  # Delete old "hooked" OX bootstrap job
+  - apiGroups: [""]
+    resources: ["jobs"]
+    resourceNames: ["opendesk-open-xchange-bootstrap"]
+    verbs: ["delete"]
   # Delete deployment ums-umc-server
   - apiGroups: ["apps"]
     resources: ["deployments"]
