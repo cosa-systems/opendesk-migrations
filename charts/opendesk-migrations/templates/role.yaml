@@ -28,6 +28,11 @@ rules:
   #
   # run_2.py
   #
+  # Delete of StatefulSet ox-connector.
+  - apiGroups: ["apps"]
+    resources: ["statefulsets"]
+    resourceNames: ["ox-connector"]
+    verbs: ["delete"]
   # Delete services ums-keycloak, ums-udm-rest-api
   - apiGroups: [""]
     resources: ["services"]
@@ -62,10 +67,10 @@ rules:
   - apiGroups: [""]
     resources: ["persistentvolumeclaims"]
     verbs: ["create"]
-  # PVC delete that is no longer in use.
+  # PVC delete that are no longer in use.
   - apiGroups: [""]
     resources: ["persistentvolumeclaims"]
-    resourceNames: ["shared-run-ums-ldap-server-0"]
+    resourceNames: ["shared-run-ums-ldap-server-0", "ox-connector-appcenter-ox-connector-0", "ox-connector-data-ox-connector-0", "ox-connector-ox-contexts-ox-connector-0"]
     verbs: ["delete"]
   # Restart of Deployments.
   - apiGroups: ["apps"]
