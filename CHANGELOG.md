@@ -1,3 +1,10 @@
+## [1.3.3](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/compare/v1.3.2...v1.3.3) (2024-09-27)
+
+
+### Bug Fixes
+
+* **run2:** Delete ox-connector objects. ([fc876a6](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/commit/fc876a6df365397daa58e1a7c357512347a81332))
+
 ## [1.3.2](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/compare/v1.3.1...v1.3.2) (2024-09-23)
 
 
