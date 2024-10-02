@@ -56,7 +56,7 @@ rules:
   # PVC get (current size of)
   - apiGroups: [""]
     resources: ["persistentvolumeclaims"]
-    resourceNames: ["shared-data-ums-ldap-server-0", , "ox-connector-ox-contexts-ox-connector-0"]
+    resourceNames: ["shared-data-ums-ldap-server-0", "ox-connector-ox-contexts-ox-connector-0"]
     verbs: ["get"]
   # Rescaling of LDAP stateful sets before copying the PVC.
   - apiGroups: ["apps"]
