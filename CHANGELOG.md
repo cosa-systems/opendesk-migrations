@@ -1,3 +1,10 @@
+## [1.3.4](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/compare/v1.3.3...v1.3.4) (2024-10-02)
+
+
+### Bug Fixes
+
+* **run2:** Copy OX-Connector PVC. ([5b44298](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/commit/5b4429861224ab601e5eebc41b0736678659a0b2))
+
 ## [1.3.3](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/compare/v1.3.2...v1.3.3) (2024-09-27)
 
 
