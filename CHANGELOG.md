@@ -1,3 +1,10 @@
+## [1.3.6](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/compare/v1.3.5...v1.3.6) (2024-12-12)
+
+
+### Bug Fixes
+
+* Add `cleanup` section to `values.yaml` ([a29652e](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/commit/a29652ed2f94297bc7d70133f3e0fc768105adb4))
+
 ## [1.3.5](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/compare/v1.3.4...v1.3.5) (2024-10-02)
 
 
