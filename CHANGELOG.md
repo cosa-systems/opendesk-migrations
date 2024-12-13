@@ -1,3 +1,10 @@
+# [1.4.0](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/compare/v1.3.6...v1.4.0) (2024-12-13)
+
+
+### Features
+
+* Support for openDesk v1.1.0 ([303b221](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/commit/303b2219dc0c3934719bf531b65672673bf4a880))
+
 ## [1.3.6](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/compare/v1.3.5...v1.3.6) (2024-12-12)
 
 

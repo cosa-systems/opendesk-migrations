@@ -13,13 +13,13 @@ To install the chart with the release name `my-release`, you have two options:
 ### Install via Repository
 ```console
 helm repo add opendesk-migrations https://gitlab.opencode.de/api/v4/projects/3061/packages/helm/stable
-helm install my-release --version 1.3.6 opendesk-migrations/opendesk-migrations
+helm install my-release --version 1.4.0 opendesk-migrations/opendesk-migrations
 ```
 
 ### Install via OCI Registry
 ```console
 helm repo add opendesk-migrations oci://registry.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations
-helm install my-release --version 1.3.6 opendesk-migrations/opendesk-migrations
+helm install my-release --version 1.4.0 opendesk-migrations/opendesk-migrations
 ```
 
 ## Requirements
@@ -62,7 +62,7 @@ helm install my-release --version 1.3.6 opendesk-migrations/opendesk-migrations
 | migrations.failOnUnexpectedState | bool | `true` | If the upfront checks of the migration script fail do not just issue a warning but stop the script processing with an exit code >0. |
 | migrations.loglevel | string | `"DEBUG"` | The loglevel the migration should run with. Ref.: https://docs.python.org/3/library/logging.html#logging-levels |
 | migrations.namespace | string | `"default"` | Namespace the migrations are executed in. |
-| migrations.runId | int | `1` | The ID of the migration script that should be executed. |
+| migrations.runId | int | `3` | The ID of the migration script that should be executed. |
 | migrations.stage | string | `"PRE"` | The stage the migrations are executed, supported values: PRE, POST |
 | nameOverride | string | `""` | String to partially override release name. |
 | nodeSelector | object | `{}` | Node labels for pod assignment. Ref: https://kubernetes.io/docs/user-guide/node-selection/ |
