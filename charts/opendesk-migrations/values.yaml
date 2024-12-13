@@ -27,7 +27,7 @@ affinity: {}
 # Migration relevant information
 migrations:
   # -- The ID of the migration script that should be executed.
-  runId: 1
+  runId: 3
 
   # -- The stage the migrations are executed, supported values: PRE, POST
   stage: "PRE"

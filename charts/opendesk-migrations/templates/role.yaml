@@ -26,61 +26,13 @@ rules:
     resourceNames: ["migrations-status"]
     verbs: ["*"]
   #
-  # run_2.py
+  # run_3.py
   #
-  # Delete of StatefulSet ox-connector.
-  - apiGroups: ["apps"]
-    resources: ["statefulsets"]
-    resourceNames: ["ox-connector"]
-    verbs: ["delete"]
-  # Delete services ums-keycloak, ums-udm-rest-api
+  # Add UMS LDAP ConfigMap.
+  # Ref.: https://docs.software-univention.de/nubus-kubernetes-release-notes/1.5.1/en/changelog.html#migrate-existing-ldap-server-to-mirror-mode-readiness
   - apiGroups: [""]
-    resources: ["services"]
-    resourceNames: ["ums-keycloak", "ums-udm-rest-api"]
-    verbs: ["delete"]
-  # Delete old "hooked" OX bootstrap job
-  - apiGroups: ["batch"]
-    resources: ["jobs"]
-    resourceNames: ["opendesk-open-xchange-bootstrap"]
-    verbs: ["delete"]
-  # Delete deployment ums-umc-server
-  - apiGroups: ["apps"]
-    resources: ["deployments"]
-    resourceNames: ["ums-umc-server"]
-    verbs: ["delete"]
-  # Execute slacpcat in LDAP Pod
-  - apiGroups: [""]
-    resources: ["pods/exec"]
-    resourceNames: ["ums-ldap-server-0"]
-    verbs: ["get", "create"]
-  # PVC get (current size of)
-  - apiGroups: [""]
-    resources: ["persistentvolumeclaims"]
-    resourceNames: ["shared-data-ums-ldap-server-0", "ox-connector-ox-contexts-ox-connector-0"]
-    verbs: ["get"]
-  # Rescaling of LDAP stateful sets before copying the PVC.
-  - apiGroups: ["apps"]
-    resources: ["statefulsets/scale"]
-    resourceNames: ["ums-ldap-notifier", "ums-ldap-server"]
-    verbs: ["get", "update", "patch"]
-  # PVC create [with copy].
-  - apiGroups: [""]
-    resources: ["persistentvolumeclaims"]
+    resources: ["configmaps"]
+    resourceNames: ["ums-ldap-server-status"]
     verbs: ["create"]
-  # PVC delete that are no longer in use.
-  - apiGroups: [""]
-    resources: ["persistentvolumeclaims"]
-    resourceNames: ["shared-data-ums-ldap-server-0", "shared-run-ums-ldap-server-0", "ox-connector-appcenter-ox-connector-0", "ox-connector-data-ox-connector-0", "ox-connector-ox-contexts-ox-connector-0"]
-    verbs: ["delete"]
-  # Restart of Deployments.
-  - apiGroups: ["apps"]
-    resources: ["deployments"]
-    resourceNames: ["ums-keycloak", "opendesk-nextcloud-php", "ums-umc-server"]
-    verbs: ["update", "patch"]
-  # Restart of StatefulSets.
-  - apiGroups: ["apps"]
-    resources: ["statefulsets"]
-    resourceNames: ["ums-selfservice-listener", "opendesk-synapse"]
-    verbs: ["update", "patch"]
 ...
 {{- end }}
