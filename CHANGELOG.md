@@ -1,3 +1,10 @@
+## [1.4.1](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/compare/v1.4.0...v1.4.1) (2025-03-11)
+
+
+### Bug Fixes
+
+* Scope configmap role explicitly ([6196488](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/commit/61964881a9d129853a63ae1e9f44e30463eae4bc))
+
 # [1.4.0](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/compare/v1.3.6...v1.4.0) (2024-12-13)
 
 
