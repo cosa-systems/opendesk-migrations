@@ -24,7 +24,7 @@ rules:
   - apiGroups: [""]
     resources: ["configmaps"]
     resourceNames: ["migrations-status"]
-    verbs: ["*"]
+    verbs: ["get", "patch"]
   #
   # run_3.py
   #
