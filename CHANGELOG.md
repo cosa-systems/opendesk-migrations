@@ -1,3 +1,10 @@
+# [1.5.0](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/compare/v1.4.1...v1.5.0) (2025-03-23)
+
+
+### Features
+
+* **run_4:** Update `role.yaml` for pre- and post migration activities of run_4 ([e247e6c](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/commit/e247e6c209e4341b64a0eee9e98926dc0ab47430))
+
 ## [1.4.1](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/compare/v1.4.0...v1.4.1) (2025-03-11)
 
 
