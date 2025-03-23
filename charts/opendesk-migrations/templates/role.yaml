@@ -26,13 +26,32 @@ rules:
     resourceNames: ["migrations-status"]
     verbs: ["get", "patch"]
   #
-  # run_3.py
+  # run_4.py
   #
-  # Add UMS LDAP ConfigMap.
-  # Ref.: https://docs.software-univention.de/nubus-kubernetes-release-notes/1.5.1/en/changelog.html#migrate-existing-ldap-server-to-mirror-mode-readiness
+  # Delete StatefulSet of Nubus Portal Consumer
+  - apiGroups: ["apps"]
+    resources: ["statefulsets"]
+    resourceNames: ["ums-portal-consumer"]
+    verbs: ["delete"]
+  # Delete PVC of Nubus Portal Consumer to allow running as non-root
   - apiGroups: [""]
-    resources: ["configmaps"]
-    resourceNames: ["ums-ldap-server-status"]
-    verbs: ["create"]
+    resources: ["persistentvolumeclaims"]
+    resourceNames: ["group-membership-cache-ums-portal-consumer-0"]
+    verbs: ["delete"]
+  # Execute slacpcat in LDAP Pod
+  - apiGroups: [""]
+    resources: ["pods/exec"]
+    resourceNames: ["ums-provisioning-nats-0"]
+    verbs: ["get", "create"]
+  # Restart of Deployments
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    resourceNames: ["ums-provisioning-udm-transformer"]
+    verbs: ["update", "patch"]
+  # Restart of StatefulSets
+  - apiGroups: ["apps"]
+    resources: ["statefulsets"]
+    resourceNames: ["ums-provisioning-udm-listener"]
+    verbs: ["update", "patch"]
 ...
 {{- end }}
