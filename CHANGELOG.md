@@ -1,3 +1,10 @@
+# [1.6.0](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/compare/v1.5.0...v1.6.0) (2025-03-25)
+
+
+### Features
+
+* **step4:** Update `role.yaml` to delete Ingress ([291cbf1](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/commit/291cbf115bc9f594bfeef5767c4f41ba48e626a8))
+
 # [1.5.0](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/compare/v1.4.1...v1.5.0) (2025-03-23)
 
 
