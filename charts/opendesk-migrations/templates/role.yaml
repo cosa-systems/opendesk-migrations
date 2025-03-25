@@ -53,5 +53,10 @@ rules:
     resources: ["statefulsets"]
     resourceNames: ["ums-provisioning-udm-listener"]
     verbs: ["update", "patch"]
+  # Delete the Ingress
+  - apiGroups: ["networking.k8s.io"]
+    resources: ["ingresses"]
+    resourceNames: ["ums-minio-rewrites"]
+    verbs: ["delete"]
 ...
 {{- end }}
