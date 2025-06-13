@@ -1,3 +1,10 @@
+# [1.7.0](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/compare/v1.6.0...v1.7.0) (2025-06-13)
+
+
+### Features
+
+* **step5:** Update `role.yaml` to trigger job ([ba8b9d8](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/commit/ba8b9d80b29f864e16e1f421b874daf84f4b5921))
+
 # [1.6.0](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/compare/v1.5.0...v1.6.0) (2025-03-25)
 
 
