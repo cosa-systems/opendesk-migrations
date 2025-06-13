@@ -26,37 +26,12 @@ rules:
     resourceNames: ["migrations-status"]
     verbs: ["get", "patch"]
   #
-  # run_4.py
+  # run_5.py
   #
-  # Delete StatefulSet of Nubus Portal Consumer
-  - apiGroups: ["apps"]
-    resources: ["statefulsets"]
-    resourceNames: ["ums-portal-consumer"]
-    verbs: ["delete"]
-  # Delete PVC of Nubus Portal Consumer to allow running as non-root
-  - apiGroups: [""]
-    resources: ["persistentvolumeclaims"]
-    resourceNames: ["group-membership-cache-ums-portal-consumer-0"]
-    verbs: ["delete"]
-  # Execute slacpcat in LDAP Pod
-  - apiGroups: [""]
-    resources: ["pods/exec"]
-    resourceNames: ["ums-provisioning-nats-0"]
-    verbs: ["get", "create"]
-  # Restart of Deployments
-  - apiGroups: ["apps"]
-    resources: ["deployments"]
-    resourceNames: ["ums-provisioning-udm-transformer"]
-    verbs: ["update", "patch"]
-  # Restart of StatefulSets
-  - apiGroups: ["apps"]
-    resources: ["statefulsets"]
-    resourceNames: ["ums-provisioning-udm-listener"]
-    verbs: ["update", "patch"]
-  # Delete the Ingress
-  - apiGroups: ["networking.k8s.io"]
-    resources: ["ingresses"]
-    resourceNames: ["ums-minio-rewrites"]
-    verbs: ["delete"]
+  # Trigger the job
+  - apiGroups: ["batch"]
+    resources: ["jobs"]
+    resourceNames: ["ums-udm-rest-api-1-update-univention-object-identifier"]
+    verbs: ["patch"]
 ...
 {{- end }}
