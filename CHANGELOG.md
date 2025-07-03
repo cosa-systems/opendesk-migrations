@@ -1,3 +1,10 @@
+## [1.7.1](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/compare/v1.7.0...v1.7.1) (2025-07-03)
+
+
+### Bug Fixes
+
+* **run_5:** Update for Nubus 1.11.0 ([d7abe9a](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/commit/d7abe9ae7344be5498ec4e78e6958d7fe2bb5b70))
+
 # [1.7.0](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/compare/v1.6.0...v1.7.0) (2025-06-13)
 
 
