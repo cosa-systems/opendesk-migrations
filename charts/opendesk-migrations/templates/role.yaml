@@ -28,10 +28,10 @@ rules:
   #
   # run_5.py
   #
-  # Trigger the job
-  - apiGroups: ["batch"]
-    resources: ["jobs"]
-    resourceNames: ["ums-udm-rest-api-1-update-univention-object-identifier"]
-    verbs: ["patch"]
+  # Restart deployment
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    resourceNames: ["ums-provisioning-nats"]
+    verbs: ["update", "patch"]
 ...
 {{- end }}
