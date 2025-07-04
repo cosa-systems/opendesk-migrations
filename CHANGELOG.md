@@ -1,3 +1,10 @@
+## [1.7.2](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/compare/v1.7.1...v1.7.2) (2025-07-04)
+
+
+### Bug Fixes
+
+* **run_5:** Adjust `resources` for restart of NATS ([6f65c38](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/commit/6f65c387a32abd81d97354fb370473d5a7f85b6d))
+
 ## [1.7.1](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/compare/v1.7.0...v1.7.1) (2025-07-03)
 
 
