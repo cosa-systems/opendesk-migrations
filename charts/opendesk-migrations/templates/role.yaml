@@ -28,9 +28,9 @@ rules:
   #
   # run_5.py
   #
-  # Restart deployment
+  # Restart StatefulSet
   - apiGroups: ["apps"]
-    resources: ["deployments"]
+    resources: ["statefulsets"]
     resourceNames: ["ums-provisioning-nats"]
     verbs: ["update", "patch"]
 ...
