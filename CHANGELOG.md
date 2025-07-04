@@ -1,3 +1,10 @@
+## [1.7.3](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/compare/v1.7.2...v1.7.3) (2025-07-04)
+
+
+### Bug Fixes
+
+* **run_5:** Allow `ox-connector` restart ([3062151](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/commit/3062151b91f64a01f68ce47e0ed11acb9fe53d3c))
+
 ## [1.7.2](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/compare/v1.7.1...v1.7.2) (2025-07-04)
 
 
