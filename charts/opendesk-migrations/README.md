@@ -13,13 +13,13 @@ To install the chart with the release name `my-release`, you have two options:
 ### Install via Repository
 ```console
 helm repo add opendesk-migrations https://gitlab.opencode.de/api/v4/projects/3061/packages/helm/stable
-helm install my-release --version 1.7.3 opendesk-migrations/opendesk-migrations
+helm install my-release --version 1.7.4 opendesk-migrations/opendesk-migrations
 ```
 
 ### Install via OCI Registry
 ```console
 helm repo add opendesk-migrations oci://registry.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations
-helm install my-release --version 1.7.3 opendesk-migrations/opendesk-migrations
+helm install my-release --version 1.7.4 opendesk-migrations/opendesk-migrations
 ```
 
 ## Requirements

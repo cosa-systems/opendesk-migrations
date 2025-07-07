@@ -1,3 +1,10 @@
+## [1.7.4](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/compare/v1.7.3...v1.7.4) (2025-07-07)
+
+
+### Bug Fixes
+
+* **run_5:** Allow `ox-connector` rescale ([9739af8](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/commit/9739af8a98dff07640504bbc153ce763e8e234c3))
+
 ## [1.7.3](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/compare/v1.7.2...v1.7.3) (2025-07-04)
 
 
