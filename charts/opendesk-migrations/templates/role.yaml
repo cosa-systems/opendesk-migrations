@@ -28,10 +28,15 @@ rules:
   #
   # run_5.py
   #
-  # Restart StatefulSets
+  # Restart StatefulSet
   - apiGroups: ["apps"]
     resources: ["statefulsets"]
-    resourceNames: ["ums-provisioning-nats","ox-connector"]
+    resourceNames: ["ums-provisioning-nats"]
     verbs: ["update", "patch"]
+  # Restart StatefulSet by scaling down/up
+  - apiGroups: ["apps"]
+    resources: ["statefulsets/scale"]
+    resourceNames: ["ox-connector"]
+    verbs: ["get", "update", "patch"]
 ...
 {{- end }}
