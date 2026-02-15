@@ -1,3 +1,17 @@
+# [1.8.0](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/compare/v1.7.4...v1.8.0) (2026-02-15)
+
+
+### Bug Fixes
+
+* **ci:** Bump gitlab-config to 2.5.1 ([a89ee96](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/commit/a89ee96e0cae774e4e94bddccd12e18aa8e5baf5))
+* **ci:** Verify GITLAB_TOKEN ([9204a73](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/commit/9204a73aedf185fe852fe883150c21d5ed680e2f))
+* **compliance:** Add REUSE.toml ([e906176](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/commit/e906176f57fc79455e191f9d9c35cb8cc22e7c5e))
+
+
+### Features
+
+* **run_6:** Scale OX-Connector for restart ([cad4dcf](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/commit/cad4dcf4c810804b4e320c878bad3d2d617f0d5d))
+
 ## [1.7.4](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-migrations/compare/v1.7.3...v1.7.4) (2025-07-07)
 
 
