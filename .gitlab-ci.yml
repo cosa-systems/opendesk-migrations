@@ -1,9 +1,9 @@
-# SPDX-FileCopyrightText: 2024 Zentrum für Digitale Souveränität der Öffentlichen Verwaltung (ZenDiS) GmbH
+# SPDX-FileCopyrightText: 2024-2026 Zentrum für Digitale Souveränität der Öffentlichen Verwaltung (ZenDiS) GmbH
 # SPDX-License-Identifier: Apache-2.0
 ---
 include:
   project: "bmi/opendesk/tooling/gitlab-config"
-  ref: "v2.3.3"
+  ref: "v2.5.1"
   file:
     - "ci/common/lint.yml"
     - "ci/helm/helm-lint.yml"
