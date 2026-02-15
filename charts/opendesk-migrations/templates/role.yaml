@@ -1,5 +1,5 @@
 {{/*
-SPDX-FileCopyrightText: 2024 Zentrum für Digitale Souveränität der Öffentlichen Verwaltung (ZenDiS) GmbH
+SPDX-FileCopyrightText: 2024-2026 Zentrum für Digitale Souveränität der Öffentlichen Verwaltung (ZenDiS) GmbH
 SPDX-License-Identifier: Apache-2.0
 
 An easy way to get resources and their corresponding verbs from https://stackoverflow.com/questions/57661494/list-of-kubernetes-rbac-rule-verbs
@@ -26,13 +26,8 @@ rules:
     resourceNames: ["migrations-status"]
     verbs: ["get", "patch"]
   #
-  # run_5.py
+  # run_6.py
   #
-  # Restart StatefulSet
-  - apiGroups: ["apps"]
-    resources: ["statefulsets"]
-    resourceNames: ["ums-provisioning-nats"]
-    verbs: ["update", "patch"]
   # Restart StatefulSet by scaling down/up
   - apiGroups: ["apps"]
     resources: ["statefulsets/scale"]
