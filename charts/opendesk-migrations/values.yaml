@@ -32,8 +32,12 @@ migrations:
   # -- The stage the migrations are executed, supported values: PRE, POST
   stage: "PRE"
 
-  # -- Namespace the migrations are executed in.
-  namespace: "default"
+  # -- Namespace the migrations are executed in. When empty (the default), the
+  # migration Job uses its own pod namespace via the downward API
+  # (fieldRef metadata.namespace) instead of a baked-in literal, so it always
+  # operates in the namespace it is deployed into. Set explicitly only to
+  # target a different namespace.
+  namespace: ""
 
   # -- When enabled potential post migration cleanup steps are executed.
   cleanup: false
